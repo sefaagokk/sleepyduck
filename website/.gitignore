@@ -1,0 +1,4 @@
+build/__pycache__/
+.firebase/
+firebase-debug.log
+public/fonts/

@@ -1,0 +1,29 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*"],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "rewrites": [
+      { "source": "/davet/**", "destination": "/invite.html" },
+      { "source": "/invite/**", "destination": "/invite.html" }
+    ],
+    "redirects": [
+      { "source": "/gizlilik", "destination": "/tr/gizlilik", "type": 301 },
+      { "source": "/kosullar", "destination": "/tr/kosullar", "type": 301 },
+      { "source": "/hesap-silme", "destination": "/tr/hesap-silme", "type": 301 },
+      { "source": "/destek", "destination": "/tr/destek", "type": 301 }
+    ],
+    "headers": [
+      { "source": "**", "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]},
+      { "source": "**/*.@(webp|png|svg|woff2|css)", "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800" }
+      ]}
+    ]
+  }
+}

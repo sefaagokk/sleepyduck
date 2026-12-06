@@ -1,0 +1,35 @@
+# website/ klasöründe main dalına gelen her değişiklikte siteyi Firebase Hosting'e (sleppyduck-477a5) yayınlar.
+# Kimlik doğrulama anahtarsızdır (Workload Identity Federation): sadece bu repo,
+# github-site-deployer servis hesabını kullanabilir (bu repoda sadece main dalı).
+name: Web sitesini yayınla
+on:
+  push:
+    branches: [main]
+    paths: ['website/**', '.github/workflows/website-deploy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: website-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/495696784453/locations/global/workloadIdentityPools/github/providers/sleepyduck-code
+          service_account: github-site-deployer@sleppyduck-477a5.iam.gserviceaccount.com
+          create_credentials_file: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Yazı tiplerini indir
+        run: python3 build/fetch_fonts.py
+      - name: Firebase Hosting'e yayınla
+        run: npx --yes firebase-tools@latest deploy --only hosting --project sleppyduck-477a5 --non-interactive
