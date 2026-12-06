@@ -4,7 +4,7 @@
 Bu belgedeki dört metin taslaktır: [köşeli parantez] içindeki alanlar doldurulmadan yayınlanmamalıdır. Metinler, oyunun aşağıdaki teknik kararlara göre kurulduğunu varsayar; kod farklı çalışırsa metin de değişmelidir.
 ### Doldurulacak alanlar
 | Alan | Nerede | Not |
-| [Adres] | Tüm metinler | KVKK veri sorumlusunun kimliği ve iletişim bilgisi ister. Ev adresi yerine sanal ofis veya posta adresi düşünülebilir. |
+| Adres (dolduruldu: mahalle düzeyinde) | Tüm metinler | KVKK veri sorumlusunun kimliği ve iletişim bilgisi ister. Ev adresi yerine sanal ofis veya posta adresi düşünülebilir. |
 | Yurt dışı aktarım (dolduruldu: standart sözleşme) | Gizlilik politikası | Standart sözleşme imzalanıp 5 iş günü içinde KVKK'ya bildirilmeli; Google tarafı bir KVKK danışmanına sorulacak. |
 | AB / İngiltere temsilcisi (şimdilik çıkarıldı) | Gizlilik politikası | AB'den ciddi indirme gelince GDPR m.27 temsilcisi atanıp adı ve iletişimi eklenecek. |
 | Yürürlük tarihi (dolduruldu: 7 Aralık 2026) | Tüm metinler | Metin değişirse güncellenir. |
@@ -27,7 +27,7 @@ Yürürlük tarihi: 7 Aralık 2026
 Bu metin, Sleepy Duck mobil oyunu ve sleepyduck.com.tr web sitesi (birlikte "Hizmet") aracılığıyla hangi kişisel verilerin toplandığını, neden kullanıldığını ve haklarını nasıl kullanabileceğini açıklar. Bu metin aynı zamanda 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m.10 uyarınca aydınlatma metnidir.
 ### 1. Veri sorumlusu
 Veri sorumlusu, Sleepy Duck'ın geliştiricisi Sefa Gök'tür (bireysel geliştirici).
-- Adres: [Adres]
+- Adres: Cengiz Topel Mahallesi, Kadirli/Osmaniye, Türkiye
 - E-posta: destek.sleepyduck@gmail.com
 - Web: sleepyduck.com.tr
 ### 2. Topladığımız veriler
@@ -97,7 +97,7 @@ Effective date: December 7, 2026
 This Privacy Policy explains what personal data we collect through the Sleepy Duck mobile game and the sleepyduck.com.tr website (together, the "Service"), why we use it, and the choices and rights you have.
 ### 1. Who we are
 The Service is operated by Sefa Gök, an independent developer based in Turkey, who is the controller of your personal data.
-- Address: [Address]
+- Address: Cengiz Topel Mahallesi, Kadirli, Osmaniye, Türkiye
 - Email: destek.sleepyduck@gmail.com
 - Website: sleepyduck.com.tr
 ### 2. Data we collect
@@ -201,7 +201,7 @@ Bir sorun yaşarsan önce destek.sleepyduck@gmail.com adresinden bize yaz; çöz
 Oyunu App Store'dan indirdiysen: bu koşullar Apple ile değil, seninle bizim aramızdadır. Oyunun ve desteğinin sorumluluğu Apple'a değil bize aittir. Apple'ın oyun için bakım veya destek sağlama yükümlülüğü yoktur. Oyunla ilgili ürün sorumluluğu, mevzuata uygunluk ve fikri mülkiyet iddialarından Apple değil biz sorumluyuz. Oyun herhangi bir garantiye uymazsa Apple'a bildirebilirsin; Apple, hukukun izin verdiği ölçüde satın alma bedelini iade edebilir ve başka bir yükümlülüğü yoktur. Apple ve bağlı şirketleri bu koşulların lehtar üçüncü kişisidir ve bu koşulları sana karşı uygulayabilir. Ayrıca ABD ambargosu altındaki bir ülkede bulunmadığını ve ABD yasaklı kişiler listesinde yer almadığını beyan edersin.
 ### 15. Değişiklikler, dil ve iletişim
 Bu koşulları güncelleyebiliriz; önemli değişiklikleri oyunda veya web sitesinde duyururuz. Değişiklikten sonra oynamaya devam etmen güncel koşulları kabul ettiğin anlamına gelir. Bu koşulların Türkçe ve İngilizce sürümleri arasında fark olursa, Türkiye'deki kullanıcılar için Türkçe, diğer kullanıcılar için İngilizce sürüm esas alınır.
-İletişim: Sefa Gök, [Adres], destek.sleepyduck@gmail.com
+İletişim: Sefa Gök, Cengiz Topel Mahallesi, Kadirli/Osmaniye, Türkiye, destek.sleepyduck@gmail.com
 ## Terms of Use (English)
 Effective date: December 7, 2026
 These Terms of Use govern your use of the Sleepy Duck mobile game and the sleepyduck.com.tr website (together, the "Service"). The Service is provided by Sefa Gök, an independent developer ("we", "us"). By downloading or playing the game, you agree to these Terms. How we handle your personal data is described in our Privacy Policy.
@@ -246,4 +246,4 @@ If you have a problem, email us first at destek.sleepyduck@gmail.com and we will
 If you downloaded the game from the App Store: these Terms are between you and us, not Apple. We, not Apple, are responsible for the game and its support, and Apple has no obligation to provide maintenance or support for it. We, not Apple, are responsible for product liability, regulatory compliance and intellectual property claims relating to the game. If the game fails to meet any warranty, you may notify Apple, and Apple may refund the purchase price to the extent permitted by law; Apple has no other warranty obligation. Apple and its subsidiaries are third-party beneficiaries of these Terms and may enforce them against you. You confirm that you are not located in a country subject to a US embargo and are not on any US list of prohibited or restricted parties.
 ### 15. Changes, language and contact
 We may update these Terms and will announce important changes in the game or on the website. Continuing to play after a change means you accept the updated Terms. If the Turkish and English versions differ, the Turkish version applies to users in Turkey and the English version to all other users.
-Contact: Sefa Gök, [Address], destek.sleepyduck@gmail.com
+Contact: Sefa Gök, Cengiz Topel Mahallesi, Kadirli, Osmaniye, Türkiye, destek.sleepyduck@gmail.com
