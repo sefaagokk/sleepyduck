@@ -5,7 +5,7 @@ Bu belgedeki dört metin taslaktır: [köşeli parantez] içindeki alanlar doldu
 ### Doldurulacak alanlar
 | Alan | Nerede | Not |
 | Adres (dolduruldu: mahalle düzeyinde) | Tüm metinler | KVKK veri sorumlusunun kimliği ve iletişim bilgisi ister. Ev adresi yerine sanal ofis veya posta adresi düşünülebilir. |
-| Yurt dışı aktarım (dolduruldu: standart sözleşme) | Gizlilik politikası | Standart sözleşme imzalanıp 5 iş günü içinde KVKK'ya bildirilmeli; Google tarafı bir KVKK danışmanına sorulacak. |
+| Yurt dışı aktarım | Gizlilik politikası | Şimdilik hizmet sağlayıcıların güvencelerine atıf var; oyun büyüyünce KVKK danışmanına sorulacak (standart sözleşme, VERBİS, adres). |
 | AB / İngiltere temsilcisi (şimdilik çıkarıldı) | Gizlilik politikası | AB'den ciddi indirme gelince GDPR m.27 temsilcisi atanıp adı ve iletişimi eklenecek. |
 | Yürürlük tarihi (dolduruldu: 7 Aralık 2026) | Tüm metinler | Metin değişirse güncellenir. |
 ### Metinlerin doğru olması için oyunda yapılması gerekenler
@@ -63,7 +63,7 @@ Verilerini satmayız. Yalnızca Hizmet'i çalıştırmak için şu taraflarla pa
 - **Yetkili kurumlar:** yalnızca kanunen zorunlu olduğunda.
 Arkadaş davet bağlantısını WhatsApp gibi bir uygulamayla paylaştığında bağlantı yalnızca senin seçtiğin kişiye gider; o uygulamadan veri almayız.
 ### 6. Yurt dışına aktarım
-Google ve Apple'ın sunucuları Türkiye dışında, başta ABD ve AB olmak üzere çeşitli ülkelerdedir. Oyun veritabanımız Avrupa Birliği'nde (Belçika ve Hollanda) tutulur. Veriler bu hizmet sağlayıcılara KVKK m.9 uyarınca uygun güvence olarak standart sözleşmeye dayanılarak aktarılır.
+Google ve Apple'ın sunucuları Türkiye dışında, başta ABD ve AB olmak üzere çeşitli ülkelerdedir. Oyun veritabanımız Avrupa Birliği'nde (Belçika ve Hollanda) tutulur. Veriler, bu hizmet sağlayıcıların kendi veri koruma güvenceleri ve sözleşme koşulları kapsamında yurt dışına aktarılır.
 ### 7. Saklama süreleri
 - Hesap, profil, oyun ve sosyal veriler: hesabın açık olduğu sürece. Hesabını silersen en geç 30 gün içinde silinir; yedeklerden en geç 30 gün sonra tamamen kalkar.
 - Anonim hesaplar: 24 ay boyunca hiç kullanılmazsa silinir.
