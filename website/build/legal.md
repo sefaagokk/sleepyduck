@@ -4,11 +4,10 @@
 Bu belgedeki dört metin taslaktır: [köşeli parantez] içindeki alanlar doldurulmadan yayınlanmamalıdır. Metinler, oyunun aşağıdaki teknik kararlara göre kurulduğunu varsayar; kod farklı çalışırsa metin de değişmelidir.
 ### Doldurulacak alanlar
 | Alan | Nerede | Not |
-| [Adres] | Tüm metinler | KVKK veri sorumlusunun kimliği ve iletişim bilgisi ister. Ev adresi yerine sanal ofis veya posta adresi düşünülebilir. |
-| [Firestore bölgesi] | Gizlilik politikası | Firebase konsolunda seçilen veritabanı bölgesi (ör. europe-west). |
-| [Yurt dışı aktarım dayanağı] | Gizlilik politikası | KVKK m.9 kapsamında hangi yola dayanılacağı yayından önce netleştirilmeli. |
-| [AB / İngiltere temsilcisi] | Gizlilik politikası | GDPR m.27 temsilcisi atanırsa adı ve iletişimi yazılır; atanmazsa bu paragraf çıkar. |
-| [Yürürlük tarihi] | Tüm metinler | Yayın günü. |
+| Adres (dolduruldu: mahalle düzeyinde) | Tüm metinler | KVKK veri sorumlusunun kimliği ve iletişim bilgisi ister. Ev adresi yerine sanal ofis veya posta adresi düşünülebilir. |
+| Yurt dışı aktarım (dolduruldu: standart sözleşme) | Gizlilik politikası | Standart sözleşme imzalanıp 5 iş günü içinde KVKK'ya bildirilmeli; Google tarafı bir KVKK danışmanına sorulacak. |
+| AB / İngiltere temsilcisi (şimdilik çıkarıldı) | Gizlilik politikası | AB'den ciddi indirme gelince GDPR m.27 temsilcisi atanıp adı ve iletişimi eklenecek. |
+| Yürürlük tarihi (dolduruldu: 7 Aralık 2026) | Tüm metinler | Metin değişirse güncellenir. |
 ### Metinlerin doğru olması için oyunda yapılması gerekenler
 - Yaş ve cinsiyet sadece cihazda kalsın: Firestore'a, Analytics kullanıcı özelliklerine, Crashlytics loglarına ve AdMob'a gönderilmesin.
 - 16 yaşı altı oyuncularda AdMob'a "reşit olmayan kullanıcı" (TFUA) etiketi gönderilsin ve sadece kişiselleştirilmemiş reklam gösterilsin.
@@ -24,11 +23,11 @@ Bu belgedeki dört metin taslaktır: [köşeli parantez] içindeki alanlar doldu
 - AB'de para kazanan geliştirici olarak (DSA trader beyanı) adres ve telefonun mağazada görüneceği hesaba katılsın.
 Bu metinler General Legal'in CC0 lisanslı şablonları temel alınarak Sleepy Duck'a uyarlandı. General Legal, uyarlanan metinlerde kısa bir teşekkür notunun korunmasını rica ediyor; zorunlu değil.
 ## Gizlilik Politikası ve KVKK Aydınlatma Metni (Türkçe)
-Yürürlük tarihi: [Yürürlük tarihi]
+Yürürlük tarihi: 7 Aralık 2026
 Bu metin, Sleepy Duck mobil oyunu ve sleepyduck.com.tr web sitesi (birlikte "Hizmet") aracılığıyla hangi kişisel verilerin toplandığını, neden kullanıldığını ve haklarını nasıl kullanabileceğini açıklar. Bu metin aynı zamanda 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m.10 uyarınca aydınlatma metnidir.
 ### 1. Veri sorumlusu
 Veri sorumlusu, Sleepy Duck'ın geliştiricisi Sefa Gök'tür (bireysel geliştirici).
-- Adres: [Adres]
+- Adres: Cengiz Topel Mahallesi, Kadirli/Osmaniye, Türkiye
 - E-posta: destek.sleepyduck@gmail.com
 - Web: sleepyduck.com.tr
 ### 2. Topladığımız veriler
@@ -64,10 +63,10 @@ Verilerini satmayız. Yalnızca Hizmet'i çalıştırmak için şu taraflarla pa
 - **Yetkili kurumlar:** yalnızca kanunen zorunlu olduğunda.
 Arkadaş davet bağlantısını WhatsApp gibi bir uygulamayla paylaştığında bağlantı yalnızca senin seçtiğin kişiye gider; o uygulamadan veri almayız.
 ### 6. Yurt dışına aktarım
-Google ve Apple'ın sunucuları Türkiye dışında, başta ABD ve AB olmak üzere çeşitli ülkelerdedir. Oyun veritabanımız Avrupa Birliği'nde (Belçika ve Hollanda) tutulur. Verilerin bu hizmet sağlayıcılara KVKK m.9 uyarınca [Yurt dışı aktarım dayanağı] dayanılarak aktarılır.
+Google ve Apple'ın sunucuları Türkiye dışında, başta ABD ve AB olmak üzere çeşitli ülkelerdedir. Oyun veritabanımız Avrupa Birliği'nde (Belçika ve Hollanda) tutulur. Veriler bu hizmet sağlayıcılara KVKK m.9 uyarınca uygun güvence olarak standart sözleşmeye dayanılarak aktarılır.
 ### 7. Saklama süreleri
-- Hesap, profil, oyun ve sosyal veriler: hesabın açık olduğu sürece. Hesabını silersen en geç 30 gün içinde silinir; yedeklerden en geç [30] gün sonra tamamen kalkar.
-- Anonim hesaplar: [24] ay boyunca hiç kullanılmazsa silinir.
+- Hesap, profil, oyun ve sosyal veriler: hesabın açık olduğu sürece. Hesabını silersen en geç 30 gün içinde silinir; yedeklerden en geç 30 gün sonra tamamen kalkar.
+- Anonim hesaplar: 24 ay boyunca hiç kullanılmazsa silinir.
 - Satın alım kayıtları: yasal saklama süreleri boyunca.
 - Analiz verileri: 2 ay. Hata raporları: 90 gün.
 - Destek yazışmaları: talebin kapanmasından itibaren 1 yıl.
@@ -89,16 +88,16 @@ KVKK m.11 uyarınca şu haklara sahipsin:
 - Kanuna aykırı işleme nedeniyle zarara uğrarsan zararının giderilmesini isteme
 Başvurunu, hesabına bağlı e-posta adresinden destek.sleepyduck@gmail.com adresine gönderebilirsin. Başvurunu en geç 30 gün içinde ücretsiz yanıtlarız. Yanıttan memnun kalmazsan Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsin.
 ### 12. AB, İngiltere ve diğer ülkelerdeki oyuncular
-AB veya İngiltere'deysen GDPR kapsamında ayrıca verilerini taşıma, işlemeyi kısıtlama ve meşru menfaate dayalı işlemeye itiraz etme hakların vardır. Ülkendeki veri koruma otoritesine şikâyette bulunabilirsin. [AB / İngiltere temsilcisi]
+AB veya İngiltere'deysen GDPR kapsamında ayrıca verilerini taşıma, işlemeyi kısıtlama ve meşru menfaate dayalı işlemeye itiraz etme hakların vardır. Ülkendeki veri koruma otoritesine şikâyette bulunabilirsin.
 ABD'deysen: verilerini para karşılığında satmayız. Kişiselleştirilmiş reklam, bazı eyalet yasalarında veri "paylaşımı" sayılabilir; buna oyundaki izin ayarlarından veya cihazının reklam ayarlarından itiraz edebilirsin. 16 yaşından küçük oyunculara kişiselleştirilmiş reklam göstermeyiz.
 ### 13. Değişiklikler ve iletişim
 Bu metni güncelleyebiliriz. Önemli bir değişiklikte oyunda veya web sitesinde duyururuz; yürürlük tarihi her zaman bu sayfanın başında yazar. Sorularını destek.sleepyduck@gmail.com adresine gönderebilirsin.
 ## Privacy Policy (English)
-Effective date: [Effective date]
+Effective date: December 7, 2026
 This Privacy Policy explains what personal data we collect through the Sleepy Duck mobile game and the sleepyduck.com.tr website (together, the "Service"), why we use it, and the choices and rights you have.
 ### 1. Who we are
 The Service is operated by Sefa Gök, an independent developer based in Turkey, who is the controller of your personal data.
-- Address: [Address]
+- Address: Cengiz Topel Mahallesi, Kadirli, Osmaniye, Türkiye
 - Email: destek.sleepyduck@gmail.com
 - Website: sleepyduck.com.tr
 ### 2. Data we collect
@@ -134,8 +133,8 @@ When you share a friend invite link through an app such as WhatsApp, the link go
 ### 5. International transfers
 Google's and Apple's servers are located outside Turkey and outside your country, mainly in the United States and the EU. Our game database is hosted in the European Union (Belgium and the Netherlands). Where data leaves the EU or UK, we rely on the safeguards offered by these providers, such as the European Commission's standard contractual clauses.
 ### 6. How long we keep data
-- Account, profile, game and social data: while your account exists. If you delete your account, it is deleted within 30 days and removed from backups within a further [30] days.
-- Anonymous accounts: deleted after [24] months without use.
+- Account, profile, game and social data: while your account exists. If you delete your account, it is deleted within 30 days and removed from backups within a further 30 days.
+- Anonymous accounts: deleted after 24 months without use.
 - Purchase records: for as long as the law requires.
 - Analytics data: 2 months. Crash reports: 90 days.
 - Support messages: 1 year after the request is closed.
@@ -154,12 +153,12 @@ Depending on where you live, you may have the right to:
 - restrict or object to processing based on legitimate interests
 - withdraw consent at any time
 - complain to your local data protection authority (in Turkey, the Personal Data Protection Board)
-Send requests from the email linked to your account to destek.sleepyduck@gmail.com. We will reply within 30 days, free of charge. [EU / UK representative]
+Send requests from the email linked to your account to destek.sleepyduck@gmail.com. We will reply within 30 days, free of charge.
 **US residents.** We do not sell personal data for money. Personalized ads may count as "sharing" under some state privacy laws; you can opt out in the game's consent settings or your device's ad settings. We do not show personalized ads to players under 16.
 ### 11. Changes and contact
 We may update this Privacy Policy. If we make an important change, we will announce it in the game or on the website; the effective date at the top of this page always shows the current version. Questions: destek.sleepyduck@gmail.com.
 ## Kullanım Koşulları (Türkçe)
-Yürürlük tarihi: [Yürürlük tarihi]
+Yürürlük tarihi: 7 Aralık 2026
 Bu Kullanım Koşulları, Sleepy Duck mobil oyununu ve sleepyduck.com.tr web sitesini (birlikte "Hizmet") kullanımını düzenler. Hizmet'i bireysel geliştirici Sefa Gök ("biz") sunar. Oyunu indirerek veya oynayarak bu koşulları kabul etmiş olursun. Kişisel verilerinin nasıl işlendiği Gizlilik Politikası'nda açıklanır.
 ### 1. Yaş
 Sleepy Duck'ı oynamak için en az 13 yaşında olmalısın; ülkende daha yüksek bir yaş sınırı varsa o geçerlidir. 18 yaşından küçüksen bu koşulları ebeveyninle veya vasinle birlikte okumalı ve uygulama içi satın alım yapmadan önce onların iznini almalısın.
@@ -202,9 +201,9 @@ Bir sorun yaşarsan önce destek.sleepyduck@gmail.com adresinden bize yaz; çöz
 Oyunu App Store'dan indirdiysen: bu koşullar Apple ile değil, seninle bizim aramızdadır. Oyunun ve desteğinin sorumluluğu Apple'a değil bize aittir. Apple'ın oyun için bakım veya destek sağlama yükümlülüğü yoktur. Oyunla ilgili ürün sorumluluğu, mevzuata uygunluk ve fikri mülkiyet iddialarından Apple değil biz sorumluyuz. Oyun herhangi bir garantiye uymazsa Apple'a bildirebilirsin; Apple, hukukun izin verdiği ölçüde satın alma bedelini iade edebilir ve başka bir yükümlülüğü yoktur. Apple ve bağlı şirketleri bu koşulların lehtar üçüncü kişisidir ve bu koşulları sana karşı uygulayabilir. Ayrıca ABD ambargosu altındaki bir ülkede bulunmadığını ve ABD yasaklı kişiler listesinde yer almadığını beyan edersin.
 ### 15. Değişiklikler, dil ve iletişim
 Bu koşulları güncelleyebiliriz; önemli değişiklikleri oyunda veya web sitesinde duyururuz. Değişiklikten sonra oynamaya devam etmen güncel koşulları kabul ettiğin anlamına gelir. Bu koşulların Türkçe ve İngilizce sürümleri arasında fark olursa, Türkiye'deki kullanıcılar için Türkçe, diğer kullanıcılar için İngilizce sürüm esas alınır.
-İletişim: Sefa Gök, [Adres], destek.sleepyduck@gmail.com
+İletişim: Sefa Gök, Cengiz Topel Mahallesi, Kadirli/Osmaniye, Türkiye, destek.sleepyduck@gmail.com
 ## Terms of Use (English)
-Effective date: [Effective date]
+Effective date: December 7, 2026
 These Terms of Use govern your use of the Sleepy Duck mobile game and the sleepyduck.com.tr website (together, the "Service"). The Service is provided by Sefa Gök, an independent developer ("we", "us"). By downloading or playing the game, you agree to these Terms. How we handle your personal data is described in our Privacy Policy.
 ### 1. Age
 You must be at least 13 years old to play Sleepy Duck, or older if your country sets a higher minimum age. If you are under 18, read these Terms with a parent or guardian and get their permission before making any in-app purchase.
@@ -247,4 +246,4 @@ If you have a problem, email us first at destek.sleepyduck@gmail.com and we will
 If you downloaded the game from the App Store: these Terms are between you and us, not Apple. We, not Apple, are responsible for the game and its support, and Apple has no obligation to provide maintenance or support for it. We, not Apple, are responsible for product liability, regulatory compliance and intellectual property claims relating to the game. If the game fails to meet any warranty, you may notify Apple, and Apple may refund the purchase price to the extent permitted by law; Apple has no other warranty obligation. Apple and its subsidiaries are third-party beneficiaries of these Terms and may enforce them against you. You confirm that you are not located in a country subject to a US embargo and are not on any US list of prohibited or restricted parties.
 ### 15. Changes, language and contact
 We may update these Terms and will announce important changes in the game or on the website. Continuing to play after a change means you accept the updated Terms. If the Turkish and English versions differ, the Turkish version applies to users in Turkey and the English version to all other users.
-Contact: Sefa Gök, [Address], destek.sleepyduck@gmail.com
+Contact: Sefa Gök, Cengiz Topel Mahallesi, Kadirli, Osmaniye, Türkiye, destek.sleepyduck@gmail.com
