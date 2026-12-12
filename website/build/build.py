@@ -23,14 +23,14 @@ PAIRS = {'home': ('/', '/tr/'), 'privacy': ('/privacy', '/tr/gizlilik'), 'terms'
 IDX = {'en': 0, 'tr': 1}
 
 UI = {
- 'en': dict(nav=[('game', 'The game'), ('dangers', 'Dangers'), ('themes', 'Themes'), ('shop', 'Shop'), ('coins', 'Duck Coins'), ('privacy', 'Privacy')],
+ 'en': dict(nav=[('game', 'The game'), ('dangers', 'Dangers'), ('themes', 'Themes'), ('shop', 'Shop'), ('rewards', 'Rewards'), ('friends', 'Friends'), ('coins', 'Duck Coins'), ('privacy', 'Privacy')],
             privacy='Privacy Policy', terms='Terms of Use', delete='Delete account', support='Support',
-            get_on='Get it on', coming_to='Coming soon to', rights='All rights reserved.', dev=f'Developer: {DEV}',
+            get_on='Get it on', coming_to='January 11 on', rights='All rights reserved.', dev=f'Developer: {DEV}',
             skip='Skip to content', contents='Contents', follow='Follow us',
             trademark='Google Play is a trademark of Google LLC. App Store is a trademark of Apple Inc.'),
- 'tr': dict(nav=[('game', 'Oyun'), ('dangers', 'Tehlikeler'), ('themes', 'Temalar'), ('shop', 'Market'), ('coins', 'Duck Coin'), ('privacy', 'Gizlilik')],
+ 'tr': dict(nav=[('game', 'Oyun'), ('dangers', 'Tehlikeler'), ('themes', 'Temalar'), ('shop', 'Market'), ('rewards', 'Ödüller'), ('friends', 'Arkadaşlar'), ('coins', 'Duck Coin'), ('privacy', 'Gizlilik')],
             privacy='Gizlilik Politikası', terms='Kullanım Koşulları', delete='Hesap silme', support='Destek',
-            get_on='Hemen indir', coming_to='Çok yakında', rights='Tüm hakları saklıdır.', dev=f'Geliştirici: {DEV}',
+            get_on='Hemen indir', coming_to='11 Ocak\'ta', rights='Tüm hakları saklıdır.', dev=f'Geliştirici: {DEV}',
             skip='İçeriğe geç', contents='İçindekiler', follow='Bizi takip et',
             trademark='Google Play, Google LLC\'nin; App Store, Apple Inc.\'in ticari markasıdır.'),
 }
@@ -143,10 +143,17 @@ def footer(L):
 '''
 
 
+def img_v(m):
+    f = os.path.join(ROOT, m.group(1).lstrip('/'))
+    return f'{m.group(1)}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"'
+
+
 def write(path, text):
+    if path.endswith('.html'):
+        text = re.sub(r'(/img/[\w-]+\.(?:webp|svg))"', img_v, text)
     full = os.path.join(ROOT, path.lstrip('/'))
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    with open(full, 'w', encoding='utf-8') as f:
+    with open(full, 'w', encoding='utf-8', newline='\n') as f:
         f.write(text)
 
 
@@ -159,9 +166,10 @@ def page_path(key, L):
 HOME = {
  'en': dict(
   title='Sleepy Duck – Don\'t let the duck fall asleep!',
-  desc='A one-tap arcade game about a very sleepy duck. Keep it awake, dodge hunters, sleep attacks and wild weather, and chase the highest score. Coming soon to Android and iOS.',
+  desc='A one-tap arcade game about a very sleepy duck. Keep it awake, dodge hunters, sleep attacks and wild weather, and earn medals and duel your friends. Coming to Android and iOS on January 11, 2027.',
   tag='Don\'t let the duck <span class="hl">fall asleep!</span>',
   lead='A one-tap arcade game about a very sleepy duck. Keep it awake, fly through the gaps and chase the highest score.',
+  launch='Launching January 11, 2027 on Android and iOS',
   g_k='The game', g_t='One tap. One very sleepy duck.',
   g_p='Every tap makes your duck flap its wings. Stop tapping and it starts to drift off: its eyelids get heavier and heavier, and if they close all the way, your duck falls asleep and the run is over. Fly through the gaps, collect Duck Coins and set a new high score. Then challenge your friends to beat it.',
   points=[('Tap to fly', 'Each tap lifts your duck. Simple to learn, hard to master.'),
@@ -182,22 +190,34 @@ HOME = {
     'Scorching heat in the Farm theme: the duck is sweating'),
   ],
   t_k='Themes', t_t='6 worlds to fly through',
-  t_s='Each theme pack changes the background, the obstacles and the duck. The Pond is free; the other five unlock with Duck Coins you earn in the game. You can try any theme with a free preview run before you buy it.',
+  t_s='Each theme pack changes the background, the obstacles and the duck. Keep flying and day turns into night. The Pond is free; the other five unlock with Duck Coins you earn in the game. You can try any theme with a free preview run before you buy it.',
   themes=[('pond', 'Pond', 'Reeds', 'Free'), ('polar', 'Polar', 'Icicles', None), ('farm', 'Farm', 'Sheep towers', None),
           ('city', 'City', 'Traffic lights', None), ('space', 'Space', 'Asteroids', None), ('dream', 'Dreamland', 'Pillow stacks', None)],
   coin_word='Duck Coins', free='Free',
   t_more='🎉 New theme packs with new worlds, obstacles and ducks will be added over time with updates.',
   s_k='Shop', s_t='Make the duck yours',
   s_p='Visit the Wardrobe in the shop to give your duck a whole new look. Mix and match an afro with angel wings, a galaxy body with a crown, or phoenix wings with a tiara.',
-  cats=[('Hairstyles', 'curly, afro, mohawk, rasta…'), ('Eyes', 'blue, red, green, eyeliner, angry'), ('Beaks', 'pink, parrot, lips, vampire, hooked'),
-        ('Patterns', 'rainbow, camo, zebra, galaxy, leopard'), ('Wings', 'bat, butterfly, silver, angel, phoenix'), ('Accessories', 'horns, mask, crown, tiara, cape')],
+  cats=[('Hairstyles', 'curly, afro, mohawk, rasta…'), ('Eyes', 'blue, green, glasses, hypno, angry…'), ('Beaks', 'pink, parrot, lips, vampire, hooked'),
+        ('Patterns', 'rainbow, camo, zebra, galaxy, leopard'), ('Wings', 'bat, butterfly, silver, angel, phoenix'), ('Accessories', 'horn, mask, crown, halo, cape…')],
   s_ducks='Every theme pack also comes with its own duck:',
   packducks=[('farmer', 'Farmer'), ('urban', 'City'), ('snowy', 'Polar'), ('astro', 'Astronaut'), ('dreamer', 'Dreamer')],
-  looks_alt=['Duck with an afro, galaxy pattern, angel wings and a crown', 'Duck with a mohawk, camo pattern, bat wings and a mask',
-             'Duck with rasta hair, rainbow pattern, blue eyes and butterfly wings', 'Duck with long hair, leopard pattern, phoenix wings and a tiara'],
+  looks_alt=['Duck with an afro, galaxy pattern, angel wings and a crown', 'White duck with glasses, a pink beak, angel wings and a halo',
+             'Green duck with a mohawk, hypno eyes, bat wings and a cape', 'Duck with long hair, leopard pattern, phoenix wings and a tiara'],
+  r_k='Levels and rewards', r_t='Every flight counts',
+  r_s='Level up, collect badges and medals, and earn Duck Coins along the way.',
+  r_lv=('Level up', 'Every obstacle you pass fills your level bar. Every 5th level pays out: level 5 gives 5 coins, level 50 gives 50. Link your account so your levels and play days start counting.'),
+  r_b='Badges for loyal ducks', r_m='Medals for high scores',
+  badges=[('loyal', 'Loyal Duck', '7 days in a row', 5), ('d28', 'Pond Pal', '28 days', 20), ('d182', 'Pond Regular', '182 days', 50), ('d365', 'Duck of the Year', '365 days', 100), ('d1825', 'Legendary Duck', '1825 days', 500)],
+  medals=[('iron', 'Iron', '50 points', 5), ('bronze', 'Bronze', '100 points', 10), ('silver', 'Silver', '250 points', 25), ('gold', 'Gold', '500 points', 50), ('plat', 'Platinum', '1000 points', 100), ('diamond', 'Diamond', '2000 points', 200)],
+  r_alt='Badges, medals and rewards screen in the game',
+  f_k='Friends', f_t='Better with friends',
+  f_s='Add friends by username and find out whose duck stays awake the longest.',
+  vs_alt='Two ducks facing each other in a duel',
+  fcards=[('⚔️', 'Live duels', 'Race a friend on the same course at the same time. No bets, just fun.'), ('🏆', 'Global leaderboard', 'See how your best score ranks against players around the world.'),
+          ('🎁', 'Invite and earn', 'When a friend installs from your link and links a Google or Apple account, you both get 10 Duck Coins. Up to 10 invites.')],
   c_k='Duck Coins', c_t='The game\'s economy',
   c_s='Duck Coin is the in-game currency. You earn it by playing and spend it on new worlds and looks. Everything in the shop can be unlocked by playing.',
-  earn_t='Earn', earn=['A Duck Coin waits between the obstacles every 10 obstacles.', 'Daily reward: log in every day to grow your streak. Day 4 brings an item, day 7 a surprise chest.', 'Watch & earn: watch a short, optional ad for a few coins.'],
+  earn_t='Earn', earn=['Fly further: every 10 obstacles, a Duck Coin waits for you the first time you get there.', 'Daily reward: log in every day and the reward grows. Day 7 is a surprise chest with 5 to 10 coins.', 'Badges, medals, levels and friend invites all pay out in Duck Coins.', 'Watch & earn: up to 4 short, optional ads a day.'],
   spend_t='Spend', spend=['Theme packs, obstacles and ducks', 'Wardrobe items: hair, eyes, beaks, patterns, wings and accessories', 'Continue after a crash. The price goes up each time, so skill still matters.'],
   opt_t='Optional purchases', opt=['Duck Coin packs through the App Store or Google Play', 'Remove ads forever with a one-time purchase', 'All purchases are optional; the whole game is free to play.'],
   c_note='Most prices are between 10 and 100 Duck Coins.',
@@ -211,9 +231,10 @@ HOME = {
  ),
  'tr': dict(
   title='Sleepy Duck – Ördeğin uyumasına izin verme!',
-  desc='Çok uykucu bir ördeğin tek dokunuşla oynanan arcade oyunu. Onu uyanık tut; avcılardan, uyku krizlerinden ve hava değişimlerinden kaç, en yüksek skoru hedefle. Android ve iOS için çok yakında.',
+  desc='Çok uykucu bir ördeğin tek dokunuşla oynanan arcade oyunu. Onu uyanık tut; avcılardan, uyku krizlerinden ve hava değişimlerinden kaç, madalyaları topla, arkadaşlarınla düello yap. 11 Ocak 2027\'de Android ve iOS\'ta.',
   tag='Ördeğin <span class="hl">uyumasına</span> izin verme!',
   lead='Çok uykucu bir ördeğin tek dokunuşla oynanan arcade oyunu. Onu uyanık tut, engellerin arasından geç ve en yüksek skoru hedefle.',
+  launch='11 Ocak 2027\'de Android ve iOS\'ta',
   g_k='Oyun', g_t='Tek dokunuş. Çok uykucu bir ördek.',
   g_p='Ekrana her dokunuşunda ördeğin kanat çırpar. Dokunmayı bırakırsan uykuya dalmaya başlar: göz kapakları gittikçe ağırlaşır ve tamamen kapanırsa ördeğin uyuyakalır, oyun biter. Engellerin arasından geç, Duck Coin topla ve yeni bir rekor kır. Sonra arkadaşlarına meydan oku.',
   points=[('Dokun ve uç', 'Her dokunuş ördeğini yükseltir. Öğrenmesi kolay, ustalaşması zor.'),
@@ -234,22 +255,34 @@ HOME = {
     'Çiftlik temasında kavurucu sıcak: ördek terliyor'),
   ],
   t_k='Temalar', t_t='Uçabileceğin 6 dünya',
-  t_s='Her tema paketi arka planı, engelleri ve ördeği değiştirir. Gölet ücretsiz; diğer beşi oyunda kazandığın Duck Coin\'lerle açılır. Satın almadan önce her temayı ücretsiz bir önizleme turuyla deneyebilirsin.',
+  t_s='Her tema paketi arka planı, engelleri ve ördeği değiştirir. Uçmaya devam ettikçe gündüz geceye döner. Gölet ücretsiz; diğer beşi oyunda kazandığın Duck Coin\'lerle açılır. Satın almadan önce her temayı ücretsiz bir önizleme turuyla deneyebilirsin.',
   themes=[('pond', 'Gölet', 'Sazlıklar', 'Ücretsiz'), ('polar', 'Kutup', 'Buz sarkıtları', None), ('farm', 'Çiftlik', 'Koyun kuleleri', None),
           ('city', 'Şehir', 'Trafik ışıkları', None), ('space', 'Uzay', 'Göktaşları', None), ('dream', 'Rüya Diyarı', 'Yastık yığınları', None)],
   coin_word='Duck Coin', free='Ücretsiz',
   t_more='🎉 Yeni dünyaları, engelleri ve ördekleriyle yeni tema paketleri zamanla güncellemelerle eklenecek.',
   s_k='Market', s_t='Ördeğini kendine benzet',
   s_p='Marketteki Gardırop\'tan ördeğine bambaşka bir görünüm ver. Afro saçla melek kanatlarını, galaksi desenle tacı ya da anka kuşu kanatlarıyla kraliçe tacını birleştir.',
-  cats=[('Saç modelleri', 'kıvırcık, afro, mohikan, rasta…'), ('Gözler', 'mavi, kırmızı, yeşil, eyeliner, kızgın'), ('Gagalar', 'pembe, papağan, dudak, vampir, kanca'),
-        ('Desenler', 'gökkuşağı, kamuflaj, zebra, galaksi, leopar'), ('Kanatlar', 'yarasa, kelebek, gümüş, melek, anka kuşu'), ('Aksesuarlar', 'boynuz, maske, taç, kraliçe tacı, pelerin')],
+  cats=[('Saç modelleri', 'kıvırcık, afro, mohikan, rasta…'), ('Gözler', 'mavi, yeşil, gözlük, hipnoz, sinirli…'), ('Gagalar', 'pembe, papağan, dudak, vampir, kanca'),
+        ('Desenler', 'gökkuşağı, kamuflaj, zebra, galaksi, leopar'), ('Kanatlar', 'yarasa, kelebek, gümüş, melek, anka kuşu'), ('Aksesuarlar', 'boynuz, maske, taç, melek halkası, pelerin…')],
   s_ducks='Her tema paketi kendi ördeğiyle de gelir:',
   packducks=[('farmer', 'Çiftçi'), ('urban', 'Şehirli'), ('snowy', 'Kutup'), ('astro', 'Astronot'), ('dreamer', 'Uykucu')],
-  looks_alt=['Afro saçlı, galaksi desenli, melek kanatlı ve taçlı ördek', 'Mohikan saçlı, kamuflaj desenli, yarasa kanatlı ve maskeli ördek',
-             'Rasta saçlı, gökkuşağı desenli, mavi gözlü ve kelebek kanatlı ördek', 'Uzun saçlı, leopar desenli, anka kuşu kanatlı ve kraliçe taçlı ördek'],
+  looks_alt=['Afro saçlı, galaksi desenli, melek kanatlı ve taçlı ördek', 'Gözlüklü, pembe gagalı, melek kanatlı ve halkalı beyaz ördek',
+             'Mohikan saçlı, hipnoz gözlü, yarasa kanatlı ve pelerinli yeşil ördek', 'Uzun saçlı, leopar desenli, anka kuşu kanatlı ve kraliçe taçlı ördek'],
+  r_k='Seviye ve ödüller', r_t='Her uçuş bir şey kazandırır',
+  r_s='Seviye atla, rozetleri ve madalyaları topla, uçtukça Duck Coin kazan.',
+  r_lv=('Seviye atla', 'Geçtiğin her engel seviye barını doldurur. Her 5 seviyede bir ödül var: 5. seviye 5 coin, 50. seviye 50 coin verir. Seviyelerin ve oynadığın günler, hesabını bağladığında sayılmaya başlar.'),
+  r_b='Sadık ördeklere rozet', r_m='Yüksek skorlara madalya',
+  badges=[('loyal', 'Sadık Ördek', '7 gün üst üste', 5), ('d28', 'Gölün Dostu', '28 gün', 20), ('d182', 'Gölün Müdavimi', '182 gün', 50), ('d365', 'Yılın Ördeği', '365 gün', 100), ('d1825', 'Efsane Ördek', '1825 gün', 500)],
+  medals=[('iron', 'Demir', '50 skor', 5), ('bronze', 'Bronz', '100 skor', 10), ('silver', 'Gümüş', '250 skor', 25), ('gold', 'Altın', '500 skor', 50), ('plat', 'Platin', '1000 skor', 100), ('diamond', 'Elmas', '2000 skor', 200)],
+  r_alt='Oyundaki rozetler, madalyalar ve ödüller ekranı',
+  f_k='Arkadaşlar', f_t='Arkadaşlarınla daha eğlenceli',
+  f_s='Arkadaşlarını kullanıcı adıyla ekle, kimin ördeği daha uzun süre uyanık kalacak görün.',
+  vs_alt='Düelloda karşı karşıya iki ördek',
+  fcards=[('⚔️', 'Canlı düello', 'Arkadaşınla aynı anda, aynı parkurda yarış. Bahis yok, sadece eğlence.'), ('🏆', 'Dünya sıralaması', 'Rekorunla dünyadaki oyuncular arasında kaçıncı olduğunu gör.'),
+          ('🎁', 'Davet et, kazan', 'Arkadaşın oyunu senin linkinden kurup Google veya Apple hesabını bağlayınca ikiniz de 10 Duck Coin kazanırsınız. En fazla 10 davet.')],
   c_k='Duck Coin', c_t='Oyunun ekonomisi',
   c_s='Duck Coin oyunun para birimi. Oynayarak kazanır, yeni dünyalara ve görünümlere harcarsın. Marketteki her şey oynayarak açılabilir.',
-  earn_t='Kazan', earn=['Her 10 engelde bir, engellerin arasında bir Duck Coin seni bekler.', 'Günlük ödül: her gün gir, serini büyüt. 4. gün bir eşya, 7. gün sürpriz sandık.', 'İzle kazan: isteğe bağlı kısa bir reklam izle, birkaç coin kazan.'],
+  earn_t='Kazan', earn=['Daha uzağa uç: her 10 engelde bir, oraya ilk ulaştığında seni bir Duck Coin bekler.', 'Günlük ödül: her gün gir, ödülün büyüsün. 7. gün 5-10 coinlik sürpriz sandık.', 'Rozetler, madalyalar, seviyeler ve arkadaş davetleri de Duck Coin kazandırır.', 'İzle kazan: günde en fazla 4 kısa reklam, tamamen isteğe bağlı.'],
   spend_t='Harca', spend=['Tema paketleri, engeller ve ördekler', 'Gardırop eşyaları: saç, göz, gaga, desen, kanat ve aksesuarlar', 'Çarptıktan sonra devam et. Fiyat her seferinde artar, yani asıl önemli olan yine yetenek.'],
   opt_t='İsteğe bağlı satın alımlar', opt=['App Store veya Google Play üzerinden Duck Coin paketleri', 'Tek seferlik ödemeyle reklamları sonsuza dek kaldır', 'Tüm satın alımlar isteğe bağlıdır; oyunun tamamı ücretsiz oynanır.'],
   c_note='Fiyatların çoğu 10 ile 100 Duck Coin arasındadır.',
@@ -283,6 +316,8 @@ def build_home(L):
     pd = ''.join(f'<figure><img src="/img/duck-{k}.webp" alt="" loading="lazy"><figcaption>{e(n)}</figcaption></figure>' for k, n in c['packducks'])
     lst = lambda xs: '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in xs) + '</ul>'
     cards = ''.join(f'<a class="lcard" href="{PAIRS[k][i]}"><div class="ic" aria-hidden="true">{ic}</div><h3>{e(u[k])}</h3><p>{e(d)}</p></a>' for k, ic, d in c['cards'])
+    aws = lambda kind, xs: ''.join(f'<li><img src="/img/{kind}-{k}.svg" alt="" width="56" height="56" loading="lazy"><strong>{e(n)}</strong><small>{e(d)}</small><span class="price">+{co}<span class="vh"> {e(c["coin_word"])}</span></span></li>' for k, n, d, co in xs)
+    fcards = ''.join(f'<div class="ecard"><h3><span aria-hidden="true">{ic}</span>{e(t)}</h3><p>{e(d)}</p></div>' for ic, t, d in c['fcards'])
     safe = ''.join(f'<li>{e(s)}</li>' for s in c['safe'])
     ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Sleepy Duck", "operatingSystem": "Android, iOS",
           "applicationCategory": "GameApplication", "description": c['desc'], "image": SITE + "/img/icon-512.png", "inLanguage": L,
@@ -297,6 +332,7 @@ def build_home(L):
 {logo('h1')}
 <p class="tag ol">{c['tag']}</p>
 <p class="lead">{e(c['lead'])}</p>
+<p class="launch">{e(c['launch'])}</p>
 {store_buttons(L)}
 {socials()}
 </div>
@@ -330,8 +366,25 @@ def build_home(L):
 <div class="packducks" style="margin-top:14px">{pd}</div>
 </div></section>
 
+<section class="s-cream" id="rewards"><div class="wrap">
+<div class="center"><span class="kicker">{e(c['r_k'])}</span><h2 class="ol">{e(c['r_t'])}</h2><p class="sub">{e(c['r_s'])}</p></div>
+<div class="rew">
+<div class="phone"><img src="/img/shot-badges-{L}.webp" alt="{e(c['r_alt'])}" width="540" height="960" loading="lazy"></div>
+<div>
+<div class="lvbox"><div class="lvbar" aria-hidden="true"><i></i><span class="lvstar"><svg viewBox="0 0 40 40"><defs><linearGradient id="lvSG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ff6ec"/><stop offset=".55" stop-color="#1cc4cf"/><stop offset="1" stop-color="#0f97ab"/></linearGradient></defs><path d="M20.00 1.20L24.59 8.91L33.29 6.71L31.09 15.41L38.80 20.00L31.09 24.59L33.29 33.29L24.59 31.09L20.00 38.80L15.41 31.09L6.71 33.29L8.91 24.59L1.20 20.00L8.91 15.41L6.71 6.71L15.41 8.91Z"/></svg><b>8</b></span></div><h3>{e(c['r_lv'][0])}</h3><p>{e(c['r_lv'][1])}</p></div>
+<h3 class="awt">{e(c['r_b'])}</h3><ul class="aws b5">{aws('badge', c['badges'])}</ul>
+<h3 class="awt">{e(c['r_m'])}</h3><ul class="aws">{aws('medal', c['medals'])}</ul>
+</div></div>
+</div></section>
+
+<section class="s-white" id="friends"><div class="wrap">
+<div class="center"><span class="kicker">{e(c['f_k'])}</span><h2 class="ol">{e(c['f_t'])}</h2><p class="sub">{e(c['f_s'])}</p></div>
+<div class="vs" role="img" aria-label="{e(c['vs_alt'])}"><img src="/img/duel-a.webp" alt="" width="420" height="253" loading="lazy"><span aria-hidden="true">VS</span><img class="flip" src="/img/duel-b.webp" alt="" width="420" height="259" loading="lazy"></div>
+<div class="econ">{fcards}</div>
+</div></section>
+
 <section class="s-sky" id="coins"><div class="wrap">
-<div class="center"><span class="kicker">{e(c['c_k'])}</span><h2 class="ol">{e(c['c_t'])}</h2><p class="sub">{e(c['c_s'])}</p></div>
+<div class="center"><span class="kicker" lang="en">{e(c['c_k'])}</span><h2 class="ol">{e(c['c_t'])}</h2><p class="sub">{e(c['c_s'])}</p></div>
 <div class="econ">
 <div class="ecard"><h3><span class="coin" aria-hidden="true">+</span>{e(c['earn_t'])}</h3>{lst(c['earn'])}</div>
 <div class="ecard"><h3><span class="coin" aria-hidden="true">−</span>{e(c['spend_t'])}</h3>{lst(c['spend'])}</div>

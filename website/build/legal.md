@@ -23,7 +23,7 @@ Bu belgedeki dört metin taslaktır: [köşeli parantez] içindeki alanlar doldu
 - AB'de para kazanan geliştirici olarak (DSA trader beyanı) adres ve telefonun mağazada görüneceği hesaba katılsın.
 Bu metinler General Legal'in CC0 lisanslı şablonları temel alınarak Sleepy Duck'a uyarlandı. General Legal, uyarlanan metinlerde kısa bir teşekkür notunun korunmasını rica ediyor; zorunlu değil.
 ## Gizlilik Politikası ve KVKK Aydınlatma Metni (Türkçe)
-Yürürlük tarihi: 7 Aralık 2026
+Yürürlük tarihi: 10 Aralık 2026
 Bu metin, Sleepy Duck mobil oyunu ve sleepyduck.com.tr web sitesi (birlikte "Hizmet") aracılığıyla hangi kişisel verilerin toplandığını, neden kullanıldığını ve haklarını nasıl kullanabileceğini açıklar. Bu metin aynı zamanda 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m.10 uyarınca aydınlatma metnidir.
 ### 1. Veri sorumlusu
 Veri sorumlusu, Sleepy Duck'ın geliştiricisi Sefa Gök'tür (bireysel geliştirici).
@@ -33,9 +33,10 @@ Veri sorumlusu, Sleepy Duck'ın geliştiricisi Sefa Gök'tür (bireysel gelişti
 ### 2. Topladığımız veriler
 **Hesap verileri.** Hesabını e-posta bağlantısı, Google veya Apple ile bağlarsan e-posta adresin ve ilgili hesabın kimlik numarası. Hesap bağlamadan oynarsan sadece anonim bir kullanıcı kimliği oluşturulur. Apple ile girişte e-postanı gizlemeyi seçersen Apple'ın verdiği yönlendirme adresini alırız.
 **Profil verileri.** Kullanıcı adın, seçtiğin avatar ve kullanıcı adı değişiklik sayın.
-**Oyun verileri.** Skorların, sıralamadaki yerin, Duck Coin bakiyen, açtığın paketler, ördekler, temalar ve engeller, oyun içi harcamaların.
+**Oyun verileri.** Skorların, sıralamadaki yerin, Duck Coin bakiyen, seviyen, günlük ödül serin, rozet ve madalyaların, açtığın paketler, ördekler, temalar ve engeller, oyun içi harcamaların.
 **Satın alım kayıtları.** Uygulama içi satın alımın ürün kodu, işlem numarası, tarihi ve durumu. Ödemeyi Apple veya Google alır; kart bilgilerin bize hiçbir zaman gelmez.
 **Sosyal veriler.** Arkadaş listen, arkadaşlık istekleri, davet kodların, düello ve arkadaş yarışlarının sonuçları ve çevrimiçi olup olmadığın.
+**Davet et, kazan.** Kişisel davet kodun, davetle kaç oyuncu getirdiğin ve seni kimin davet ettiği. Oyunu bir davet linkinden kurduysan, ilk açılışta davet kodunu mağazanın kurulum bilgisinden (iPhone'da panodaki davet linkinden) okuruz; panodaki başka hiçbir içeriği okumayız.
 **Cihaz ve kullanım verileri.** Cihaz modeli, işletim sistemi, dil, uygulama sürümü, IP adresi, uygulama yükleme kimliği, bildirim gönderebilmek için cihaz kodu, izin verirsen reklam kimliği, oyunda hangi ekranları kullandığın ve oyun çökerse hata raporu.
 **Destek yazışmaları.** Bize e-posta gönderirsen e-posta adresin ve yazdıkların.
 **Sadece cihazında kalan veriler.** Yaşın ve cinsiyetin oyundaki hitaplar, ördek görünümü ve reklam ayarı için sorulur ve sadece cihazında saklanır; bize veya sunucularımıza gönderilmez. 16 yaşından küçüksen reklam ağına yaşın değil, yalnızca "reşit olmayan kullanıcı" işareti iletilir ve sana kişiselleştirilmiş reklam gösterilmez.
@@ -93,7 +94,7 @@ ABD'deysen: verilerini para karşılığında satmayız. Kişiselleştirilmiş r
 ### 13. Değişiklikler ve iletişim
 Bu metni güncelleyebiliriz. Önemli bir değişiklikte oyunda veya web sitesinde duyururuz; yürürlük tarihi her zaman bu sayfanın başında yazar. Sorularını destek.sleepyduck@gmail.com adresine gönderebilirsin.
 ## Privacy Policy (English)
-Effective date: December 7, 2026
+Effective date: December 10, 2026
 This Privacy Policy explains what personal data we collect through the Sleepy Duck mobile game and the sleepyduck.com.tr website (together, the "Service"), why we use it, and the choices and rights you have.
 ### 1. Who we are
 The Service is operated by Sefa Gök, an independent developer based in Turkey, who is the controller of your personal data.
@@ -103,9 +104,10 @@ The Service is operated by Sefa Gök, an independent developer based in Turkey, 
 ### 2. Data we collect
 **Account data.** If you link your account by email link, Google or Apple: your email address and the ID of that account. If you play without linking, we only create an anonymous user ID. If you choose Apple's "Hide My Email", we receive Apple's relay address.
 **Profile data.** Your username, chosen avatar and the number of username changes.
-**Game data.** Your scores, leaderboard position, Duck Coin balance, unlocked packs, ducks, themes and obstacles, and in-game spending.
+**Game data.** Your scores, leaderboard position, Duck Coin balance, level, daily reward streak, badges and medals, unlocked packs, ducks, themes and obstacles, and in-game spending.
 **Purchase records.** The product code, transaction ID, date and status of in-app purchases. Payments are handled by Apple or Google; we never receive your card details.
 **Social data.** Your friend list, friend requests, invite codes, duel and friend-race results, and your online status.
+**Invite & earn.** Your personal invite code, how many players you brought in, and who invited you. If you installed the game from an invite link, on first launch we read the invite code from the store's install information (on iPhone, from the invite link on your clipboard); we never read anything else on your clipboard.
 **Device and usage data.** Device model, operating system, language, app version, IP address, app installation ID, push-notification token, advertising ID (if you allow it), which screens you use in the game, and crash reports.
 **Support messages.** Your email address and the content of messages you send us.
 **Data that stays on your device.** Your age and gender are asked for the game's nicknames, the duck's look and ad settings. They are stored only on your device and are never sent to us or our servers. If you are under 16, the ad network receives only an "under age" flag, not your age, and you are shown non-personalized ads only.
