@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""sleepyduckgame.com.tr sitesini üretir:  python3 build.py  →  ../public altına HTML yazar.
+"""sleepyduckgame.com sitesini üretir:  python3 build.py  →  ../public altına HTML yazar.
 Ana dil İngilizce (/), Türkçe /tr/ altında. Mağaza linkleri hazır olunca PLAY_URL / APPSTORE_URL doldurulup tekrar çalıştırılır."""
 import html, os, re, json, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', 'public')
-DOMAIN = 'sleepyduckgame.com.tr'
+DOMAIN = 'sleepyduckgame.com'
 SITE = 'https://' + DOMAIN
 EMAIL = 'destek.sleepyduck@gmail.com'
 DEV = 'Sefa Gök'
 PLAY_URL = None      # örn. 'https://play.google.com/store/apps/details?id=com.sleepyduck.game'
 APPSTORE_URL = None  # örn. 'https://apps.apple.com/app/idXXXXXXXXX'
+PLAY_PAGE = 'https://play.google.com/store/apps/details?id=com.sleepyduck.game'
+APPSTORE_PAGE = 'https://apps.apple.com/app/id6844482632'
+LAUNCH = '2027-01-11T00:00:00+03:00'  # davet sayfasındaki mağaza düğmeleri bu anda açılır
 HANDLE = 'sleepyduckgame'
 YEAR = datetime.date.today().year
 import hashlib
@@ -628,6 +631,73 @@ def build_invite():
     write('/invite.html', page)
 
 
+def build_ref():
+    """Davet et, kazan: https://sleepyduckgame.com/d/KOD . Android kodu Play kurulum bilgisine (referrer) yazar,
+    iPhone'da İndir düğmesi linki panoya kopyalar; oyun ilk açılışta okur. Mağazalar LAUNCH tarihinde açılır (?test=1 hemen açar)."""
+    txt = {'en': dict(h='Your friend invited you to Sleepy Duck!', p='Install the game from this page and link your Google or Apple account: you both get <b>10 Duck Coins</b>!',
+                      soon='The game launches on January 11. Keep this link and install from here that day.', get='Get it on', when='January 11 on', tip='On iPhone, tap "Allow Paste" when the game opens for the first time, so your gift is not lost.'),
+           'tr': dict(h='Arkadaşın seni Sleepy Duck\'a davet ediyor!', p='Oyunu bu sayfadan kur, Google veya Apple hesabını bağla: ikiniz de <b>10 Duck Coin</b> kazanın!',
+                      soon='Oyun 11 Ocak\'ta çıkıyor. Bu linki sakla, o gün oyunu buradan kur.', get='Hemen indir', when='11 Ocak\'ta', tip='iPhone\'da oyun ilk açıldığında "Yapıştırmaya İzin Ver"e dokun, hediyen kaybolmasın.')}
+    blocks = ''
+    for L, t in txt.items():
+        btn = ''.join(f'<a class="store" data-s="{s}" role="link" aria-disabled="true" data-get="{e(t["get"])}">{ic}<span><small>{e(t["when"])}</small>{n}</span></a>'
+                      for s, n, ic in (('play', 'Google Play', ICON_PLAY), ('ios', 'App Store', ICON_APP)))
+        blocks += f'<div data-l="{L}" lang="{L}"{"" if L == "en" else " hidden"}><h1>{e(t["h"])}</h1><p>{t["p"]}</p><p class="soon"><b>{e(t["soon"])}</b></p><div class="stores">{btn}</div><p class="tip" hidden style="margin:16px 0 0;font-size:15px">{e(t["tip"])}</p></div>'
+    write('/d.html', f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>You're invited to Sleepy Duck!</title>
+<meta name="description" content="Install Sleepy Duck from your friend's link and you both get 10 Duck Coins.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="You're invited to Sleepy Duck! · Sleepy Duck'a davet edildin!">
+<meta property="og:description" content="Install from this link and you both get 10 coins! · Bu linkten kur, ikiniz de 10 coin kazanın!">
+<meta property="og:image" content="{SITE}/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#78c1ef">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/site.css?v={CSS_V}">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand ol" href="/"><img src="/img/icon-192.png" alt="" width="42" height="42">Sleepy Duck</a></div></header>
+<main class="invite"><div class="icard">
+<img class="duckimg" src="/img/duck-awake.webp" alt="" width="420" height="275">
+{blocks}
+</div></main>
+<script>
+(function(){{
+  var L=(navigator.language||'en').toLowerCase().indexOf('tr')===0?'tr':'en',D=document;
+  D.documentElement.lang=L;
+  D.querySelectorAll('[data-l]').forEach(function(d){{d.hidden=d.getAttribute('data-l')!==L}});
+  if(L==='tr')D.title="Sleepy Duck'a davet edildin!";
+  var m=location.pathname.match(/\\/d\\/([A-Za-z2-9]{{6}})\\/?$/),code=m?m[1].toUpperCase():'';
+  var open=Date.now()>=Date.parse('{LAUNCH}')||/[?&]test=1/.test(location.search);
+  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+  if(!open)return;
+  D.querySelectorAll('.soon').forEach(function(x){{x.hidden=true}});
+  if(ios&&code)D.querySelectorAll('.tip').forEach(function(x){{x.hidden=false}});
+  D.querySelectorAll('.store').forEach(function(a){{
+    var s=a.getAttribute('data-s');
+    if((ios&&s==='play')||(and&&s==='ios')){{a.style.display='none';return}}
+    a.removeAttribute('aria-disabled');a.removeAttribute('role');
+    a.querySelector('small').textContent=a.getAttribute('data-get');
+    a.href=s==='play'?'{PLAY_PAGE}'+(code?'&referrer='+encodeURIComponent('sdref='+code):''):'{APPSTORE_PAGE}';
+    if(s==='ios'&&code)a.addEventListener('click',function(ev){{
+      if(!navigator.clipboard)return;
+      ev.preventDefault();var go=function(){{location.href=a.href}};
+      navigator.clipboard.writeText('{SITE}/d/'+code).then(go,go);
+    }});
+  }});
+}})();
+</script>
+</body>
+</html>
+''')
+
+
 # ---------------------------------------------------------------- 404, manifest, robots, sitemap
 def build_misc():
     write('/404.html', f'''<!DOCTYPE html>
@@ -648,7 +718,7 @@ def build_misc():
     write('/site.webmanifest', json.dumps({"name": "Sleepy Duck", "short_name": "Sleepy Duck", "icons": [
         {"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png"}],
         "theme_color": "#78c1ef", "background_color": "#78c1ef", "display": "browser"}, indent=1))
-    write('/robots.txt', f'User-agent: *\nDisallow: /davet/\nDisallow: /invite/\nSitemap: {SITE}/sitemap.xml\n')
+    write('/robots.txt', f'User-agent: *\nDisallow: /davet/\nDisallow: /invite/\nDisallow: /d/\nSitemap: {SITE}/sitemap.xml\n')
     urls = ''
     for k, (en, tr) in PAIRS.items():
         for u in (en, tr):
@@ -660,5 +730,5 @@ def build_misc():
 if __name__ == '__main__':
     for L in ('en', 'tr'):
         build_home(L); build_delete(L); build_support(L)
-    build_legal(); build_invite(); build_misc()
+    build_legal(); build_invite(); build_ref(); build_misc()
     print('Site üretildi:', os.path.abspath(ROOT))

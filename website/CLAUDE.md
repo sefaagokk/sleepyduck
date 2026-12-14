@@ -1,4 +1,4 @@
-# Sleepy Duck web sitesi (sleepyduckgame.com.tr)
+# Sleepy Duck web sitesi (sleepyduckgame.com)
 
 Bu klasör oyunun tanıtım sitesidir. Bu klasör herkese açık **sefaagokk/sleepyduck** reposundadır (gizli kodlar sleepyduck-code'da). `main` dalına `website/` altında yapılan her değişiklik, `.github/workflows/website-deploy.yml` ile Firebase Hosting'e (proje `sleppyduck-477a5`) kendiliğinden yayınlanır. Yayın sırasında Baloo 2 yazı tipi `build/fetch_fonts.py` ile indirilir.
 
@@ -18,4 +18,4 @@ Kurulum tamamlandı, bilgisayarda bir şey kurmak gerekmiyor. GitHub Actions, Go
 - Var olmayan bir adres "This page fell asleep" sayfasını gösteriyor.
 
 ## Alan adı
-Firebase konsolu › Hosting › **Özel alan adı ekle** › `sleepyduckgame.com.tr` (ve `www.sleepyduckgame.com.tr`). Firebase'in verdiği DNS kayıtlarını Sefa alan adını aldığı firmanın paneline girer. SSL birkaç saat içinde kendiliğinden kurulur.
+Firebase konsolu › Hosting › **Özel alan adı ekle** › `sleepyduckgame.com` (ve `www.sleepyduckgame.com`). Firebase'in verdiği DNS kayıtlarını Sefa alan adını aldığı firmanın paneline girer. SSL birkaç saat içinde kendiliğinden kurulur.

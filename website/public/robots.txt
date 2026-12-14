@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /davet/
 Disallow: /invite/
-Sitemap: https://sleepyduckgame.com.tr/sitemap.xml
+Disallow: /d/
+Sitemap: https://sleepyduckgame.com/sitemap.xml

@@ -393,3 +393,4 @@ main>section:not(.hero)>.wrap{width:100%}
 @media (max-width:640px){.aws,.aws.b5{grid-template-columns:repeat(3,1fr);gap:8px}.lvbox p{font-size:15.5px}.launch{font-size:15.5px;padding:4px 13px}}
 @media (min-width:901px) and (max-width:1000px){.nav a{font-size:14.5px;padding-left:5px;padding-right:5px}}
 #dangers .mech:first-child .phone img{object-position:center top}
+.icard .store{flex:none;max-width:none}
