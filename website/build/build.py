@@ -26,12 +26,12 @@ PAIRS = {'home': ('/', '/tr/'), 'privacy': ('/privacy', '/tr/gizlilik'), 'terms'
 IDX = {'en': 0, 'tr': 1}
 
 UI = {
- 'en': dict(nav=[('game', 'The game'), ('dangers', 'Dangers'), ('themes', 'Themes'), ('shop', 'Shop'), ('rewards', 'Rewards'), ('friends', 'Friends'), ('coins', 'Duck Coins'), ('privacy', 'Privacy')],
+ 'en': dict(nav=[('game', 'The game'), ('dangers', 'Dangers'), ('themes', 'Themes'), ('shop', 'Shop'), ('rewards', 'Rewards'), ('dreams', 'Dreams'), ('friends', 'Friends'), ('coins', 'Duck Coins'), ('privacy', 'Privacy')],
             privacy='Privacy Policy', terms='Terms of Use', delete='Delete account', support='Support',
             get_on='Get it on', coming_to='January 11 on', rights='All rights reserved.', dev=f'Developer: {DEV}',
             skip='Skip to content', contents='Contents', follow='Follow us',
             trademark='Google Play is a trademark of Google LLC. App Store is a trademark of Apple Inc.'),
- 'tr': dict(nav=[('game', 'Oyun'), ('dangers', 'Tehlikeler'), ('themes', 'Temalar'), ('shop', 'Market'), ('rewards', 'Ödüller'), ('friends', 'Arkadaşlar'), ('coins', 'Duck Coin'), ('privacy', 'Gizlilik')],
+ 'tr': dict(nav=[('game', 'Oyun'), ('dangers', 'Tehlikeler'), ('themes', 'Temalar'), ('shop', 'Market'), ('rewards', 'Ödüller'), ('dreams', 'Rüyalar'), ('friends', 'Arkadaşlar'), ('coins', 'Duck Coin'), ('privacy', 'Gizlilik')],
             privacy='Gizlilik Politikası', terms='Kullanım Koşulları', delete='Hesap silme', support='Destek',
             get_on='Hemen indir', coming_to='11 Ocak\'ta', rights='Tüm hakları saklıdır.', dev=f'Geliştirici: {DEV}',
             skip='İçeriğe geç', contents='İçindekiler', follow='Bizi takip et',
@@ -89,9 +89,9 @@ def head(L, key, title, desc, extra=''):
 <link rel="alternate" hreflang="tr" href="{SITE}{tr}">
 <link rel="alternate" hreflang="x-default" href="{SITE}{en}">
 <meta name="theme-color" content="#78c1ef">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png?v=2">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sleepy Duck">
@@ -122,7 +122,7 @@ def topbar(L, key):
     else:
         lang = f'<a href="{en}" hreflang="en" lang="en" title="English">EN</a><span aria-current="true">TR</span>'
     return f'''<header class="top"><div class="wrap">
-<a class="brand ol" href="{home}"><img src="/img/icon-192.png" alt="" width="42" height="42">Sleepy Duck</a>
+<a class="brand ol" href="{home}"><img src="/img/icon-192.png?v=2" alt="" width="42" height="42">Sleepy Duck</a>
 <nav class="nav" aria-label="Menu">{nav}</nav>
 <div class="lang" aria-label="Language">{lang}</div>
 <details class="mnav"><summary aria-label="Menu"><span></span><span></span><span></span></summary><nav aria-label="Menu">{nav}</nav></details>
@@ -136,7 +136,7 @@ def footer(L):
     i = IDX[L]
     links = ''.join(f'<li><a href="{PAIRS[k][i]}">{u[k]}</a></li>' for k in ('privacy', 'terms', 'delete', 'support'))
     return f'''<footer><div class="wrap">
-<div class="fb"><img src="/img/icon-192.png" alt="" width="40" height="40">Sleepy Duck</div>
+<div class="fb"><img src="/img/icon-192.png?v=2" alt="" width="40" height="40">Sleepy Duck</div>
 <ul class="links">{links}<li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul>
 {socials()}
 <div class="small">© {YEAR} {DEV}. {u['rights']} {u['dev']}. {u['trademark']}</div>
@@ -213,6 +213,14 @@ HOME = {
   badges=[('loyal', 'Loyal Duck', '7 days in a row', 5), ('d28', 'Pond Pal', '28 days', 20), ('d182', 'Pond Regular', '182 days', 50), ('d365', 'Duck of the Year', '365 days', 100), ('d1825', 'Legendary Duck', '1825 days', 500)],
   medals=[('iron', 'Iron', '50 points', 5), ('bronze', 'Bronze', '100 points', 10), ('silver', 'Silver', '250 points', 25), ('gold', 'Gold', '500 points', 50), ('plat', 'Platinum', '1000 points', 100), ('diamond', 'Diamond', '2000 points', 200)],
   r_alt='Badges, medals and rewards screen in the game',
+  y_k='Dream Album', y_t='Your duck dreams, too',
+  y_p='When you leave the game, your duck falls asleep and has one dream a day. What happened in your flights becomes the dream. Come back, wake your duck up and it tells you what it dreamed. Every dream is a card for your Dream Album.',
+  y_points=[('Fly', 'What happens in flight becomes the dream.'), ('Let it sleep', 'Your duck falls asleep when you leave. It has one dream a day.'),
+            ('Wake it up', 'Tap to wake your duck. It tells you its dream and the card joins your album.'), ('Collect', 'Gather different cards and claim Duck Coins on the Rewards page. You can claim again each time you gather more.')],
+  y_tiers=[('Common', '20 dreams'), ('Rare', '5 dreams'), ('Legendary', '5 dreams')],
+  y_rw=[('Common reward', '10 different cards', 10), ('Rare reward', '5 different cards', 30), ('Legendary reward', '3 different cards', 100)],
+  y_note='The more obstacles you pass in a day, the better your chance of a rare dream.',
+  y_alt='A dream card in the game: the duck sits on a throne of pillows, wearing a crown',
   f_k='Friends', f_t='Better with friends',
   f_s='Add friends by username and find out whose duck stays awake the longest.',
   vs_alt='Two ducks facing each other in a duel',
@@ -220,7 +228,7 @@ HOME = {
           ('🎁', 'Invite and earn', 'When a friend installs from your link and links a Google or Apple account, you both get 10 Duck Coins. Up to 10 invites.')],
   c_k='Duck Coins', c_t='The game\'s economy',
   c_s='Duck Coin is the in-game currency. You earn it by playing and spend it on new worlds and looks. Everything in the shop can be unlocked by playing.',
-  earn_t='Earn', earn=['Fly further: every 10 obstacles, a Duck Coin waits for you the first time you get there.', 'Daily reward: log in every day and the reward grows. Day 7 is a surprise chest with 5 to 10 coins.', 'Badges, medals, levels and friend invites all pay out in Duck Coins.', 'Watch & earn: up to 4 short, optional ads a day.'],
+  earn_t='Earn', earn=['Fly further: every 10 obstacles, a Duck Coin waits for you the first time you get there.', 'Daily reward: log in every day and the reward grows. Day 7 is a surprise chest with 5 to 10 coins.', 'Badges, medals, levels and friend invites all pay out in Duck Coins.', 'Dream Album: collect different dream cards and claim Duck Coins.', 'Watch & earn: up to 4 short, optional ads a day.'],
   spend_t='Spend', spend=['Theme packs, obstacles and ducks', 'Wardrobe items: hair, eyes, beaks, patterns, wings and accessories', 'Continue after a crash. The price goes up each time, so skill still matters.'],
   opt_t='Optional purchases', opt=['Duck Coin packs through the App Store or Google Play', 'Remove ads forever with a one-time purchase', 'All purchases are optional; the whole game is free to play.'],
   c_note='Most prices are between 10 and 100 Duck Coins.',
@@ -278,6 +286,14 @@ HOME = {
   badges=[('loyal', 'Sadık Ördek', '7 gün üst üste', 5), ('d28', 'Gölün Dostu', '28 gün', 20), ('d182', 'Gölün Müdavimi', '182 gün', 50), ('d365', 'Yılın Ördeği', '365 gün', 100), ('d1825', 'Efsane Ördek', '1825 gün', 500)],
   medals=[('iron', 'Demir', '50 skor', 5), ('bronze', 'Bronz', '100 skor', 10), ('silver', 'Gümüş', '250 skor', 25), ('gold', 'Altın', '500 skor', 50), ('plat', 'Platin', '1000 skor', 100), ('diamond', 'Elmas', '2000 skor', 200)],
   r_alt='Oyundaki rozetler, madalyalar ve ödüller ekranı',
+  y_k='Rüya Albümü', y_t='Ördeğin de rüya görüyor',
+  y_p='Oyundan çıkınca ördeğin uykuya dalar ve günde bir rüya görür. Uçarken yaşadıkların rüyasının konusu olur. Geri döndüğünde ördeğini uyandır, sana ne gördüğünü anlatsın. Her rüya, Rüya Albümün için bir karttır.',
+  y_points=[('Uç', 'Uçarken yaşadıkların rüyanın konusu olur.'), ('Uyut', 'Oyundan çıkınca ördeğin uyur. Günde tek rüya görür.'),
+            ('Uyandır', 'Dokunarak ördeğini uyandır. Rüyasını anlatır, kartı albümüne girer.'), ('Topla', 'Farklı kartlar biriktir, Ödüller sayfasından Duck Coin al. Biriktirdikçe yeniden alırsın.')],
+  y_tiers=[('Sıradan', '20 rüya'), ('Nadir', '5 rüya'), ('Efsane', '5 rüya')],
+  y_rw=[('Sıradan rüya ödülü', '10 farklı kart', 10), ('Nadir rüya ödülü', '5 farklı kart', 30), ('Efsane rüya ödülü', '3 farklı kart', 100)],
+  y_note='Bir günde ne kadar çok engel geçersen nadir rüya görme şansın o kadar artar.',
+  y_alt='Oyundaki bir rüya kartı: ördek taç takmış, yastıklardan bir tahtta oturuyor',
   f_k='Arkadaşlar', f_t='Arkadaşlarınla daha eğlenceli',
   f_s='Arkadaşlarını kullanıcı adıyla ekle, kimin ördeği daha uzun süre uyanık kalacak görün.',
   vs_alt='Düelloda karşı karşıya iki ördek',
@@ -285,7 +301,7 @@ HOME = {
           ('🎁', 'Davet et, kazan', 'Arkadaşın oyunu senin linkinden kurup Google veya Apple hesabını bağlayınca ikiniz de 10 Duck Coin kazanırsınız. En fazla 10 davet.')],
   c_k='Duck Coin', c_t='Oyunun ekonomisi',
   c_s='Duck Coin oyunun para birimi. Oynayarak kazanır, yeni dünyalara ve görünümlere harcarsın. Marketteki her şey oynayarak açılabilir.',
-  earn_t='Kazan', earn=['Daha uzağa uç: her 10 engelde bir, oraya ilk ulaştığında seni bir Duck Coin bekler.', 'Günlük ödül: her gün gir, ödülün büyüsün. 7. gün 5-10 coinlik sürpriz sandık.', 'Rozetler, madalyalar, seviyeler ve arkadaş davetleri de Duck Coin kazandırır.', 'İzle kazan: günde en fazla 4 kısa reklam, tamamen isteğe bağlı.'],
+  earn_t='Kazan', earn=['Daha uzağa uç: her 10 engelde bir, oraya ilk ulaştığında seni bir Duck Coin bekler.', 'Günlük ödül: her gün gir, ödülün büyüsün. 7. gün 5-10 coinlik sürpriz sandık.', 'Rozetler, madalyalar, seviyeler ve arkadaş davetleri de Duck Coin kazandırır.', 'Rüya Albümü: farklı rüya kartları biriktir, Duck Coin al.', 'İzle kazan: günde en fazla 4 kısa reklam, tamamen isteğe bağlı.'],
   spend_t='Harca', spend=['Tema paketleri, engeller ve ördekler', 'Gardırop eşyaları: saç, göz, gaga, desen, kanat ve aksesuarlar', 'Çarptıktan sonra devam et. Fiyat her seferinde artar, yani asıl önemli olan yine yetenek.'],
   opt_t='İsteğe bağlı satın alımlar', opt=['App Store veya Google Play üzerinden Duck Coin paketleri', 'Tek seferlik ödemeyle reklamları sonsuza dek kaldır', 'Tüm satın alımlar isteğe bağlıdır; oyunun tamamı ücretsiz oynanır.'],
   c_note='Fiyatların çoğu 10 ile 100 Duck Coin arasındadır.',
@@ -320,10 +336,13 @@ def build_home(L):
     lst = lambda xs: '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in xs) + '</ul>'
     cards = ''.join(f'<a class="lcard" href="{PAIRS[k][i]}"><div class="ic" aria-hidden="true">{ic}</div><h3>{e(u[k])}</h3><p>{e(d)}</p></a>' for k, ic, d in c['cards'])
     aws = lambda kind, xs: ''.join(f'<li><img src="/img/{kind}-{k}.svg" alt="" width="56" height="56" loading="lazy"><strong>{e(n)}</strong><small>{e(d)}</small><span class="price">+{co}<span class="vh"> {e(c["coin_word"])}</span></span></li>' for k, n, d, co in xs)
+    ypoints = ''.join(f'<div class="point"><b>{n+1}</b><div><h3>{e(t)}</h3><p>{e(d)}</p></div></div>' for n, (t, d) in enumerate(c['y_points']))
+    ytiers = ''.join(f'<li class="t{n}"><strong>{e(t)}</strong> · {e(d)}</li>' for n, (t, d) in enumerate(c['y_tiers']))
+    yrw = ''.join(f'<li class="t{n}"><strong>{e(t)}</strong><small>{e(d)}</small><span class="price">+{co}<span class="vh"> {e(c["coin_word"])}</span></span></li>' for n, (t, d, co) in enumerate(c['y_rw']))
     fcards = ''.join(f'<div class="ecard"><h3><span aria-hidden="true">{ic}</span>{e(t)}</h3><p>{e(d)}</p></div>' for ic, t, d in c['fcards'])
     safe = ''.join(f'<li>{e(s)}</li>' for s in c['safe'])
     ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Sleepy Duck", "operatingSystem": "Android, iOS",
-          "applicationCategory": "GameApplication", "description": c['desc'], "image": SITE + "/img/icon-512.png", "inLanguage": L,
+          "applicationCategory": "GameApplication", "description": c['desc'], "image": SITE + "/img/icon-512.png?v=2", "inLanguage": L,
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": DEV},
           "sameAs": [s[1] for s in SOCIAL]}
     extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n'
@@ -378,6 +397,15 @@ def build_home(L):
 <h3 class="awt">{e(c['r_b'])}</h3><ul class="aws b5">{aws('badge', c['badges'])}</ul>
 <h3 class="awt">{e(c['r_m'])}</h3><ul class="aws">{aws('medal', c['medals'])}</ul>
 </div></div>
+</div></section>
+
+<section class="s-dream" id="dreams"><div class="wrap intro">
+<div><span class="kicker">{e(c['y_k'])}</span><h2 class="ol">{e(c['y_t'])}</h2><p class="sub" style="margin-bottom:0">{e(c['y_p'])}</p>
+<div class="points">{ypoints}</div>
+<ul class="chips ytiers">{ytiers}</ul>
+<ul class="yrw">{yrw}</ul>
+<p class="ynote">{e(c['y_note'])}</p></div>
+<div class="phone"><img src="/img/shot-dream-{L}.webp" alt="{e(c['y_alt'])}" width="540" height="960" loading="lazy"></div>
 </div></section>
 
 <section class="s-white" id="friends"><div class="wrap">
@@ -582,13 +610,13 @@ def build_invite():
 <meta property="og:image" content="{SITE}/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#78c1ef">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/site.css?v={CSS_V}">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand ol" href="/"><img src="/img/icon-192.png" alt="" width="42" height="42">Sleepy Duck</a></div></header>
+<header class="top"><div class="wrap"><a class="brand ol" href="/"><img src="/img/icon-192.png?v=2" alt="" width="42" height="42">Sleepy Duck</a></div></header>
 <main class="invite">
 <div class="icard">
 <img class="duckimg" src="/img/duck-awake.webp" alt="" width="420" height="275">
@@ -656,13 +684,13 @@ def build_ref():
 <meta property="og:image" content="{SITE}/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#78c1ef">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/site.css?v={CSS_V}">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand ol" href="/"><img src="/img/icon-192.png" alt="" width="42" height="42">Sleepy Duck</a></div></header>
+<header class="top"><div class="wrap"><a class="brand ol" href="/"><img src="/img/icon-192.png?v=2" alt="" width="42" height="42">Sleepy Duck</a></div></header>
 <main class="invite"><div class="icard">
 <img class="duckimg" src="/img/duck-awake.webp" alt="" width="420" height="275">
 {blocks}
@@ -704,9 +732,9 @@ def build_misc():
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found · Sayfa bulunamadı – Sleepy Duck</title><meta name="robots" content="noindex">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/css/site.css?v={CSS_V}"></head>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=2"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/css/site.css?v={CSS_V}"></head>
 <body>
-<header class="top"><div class="wrap"><a class="brand ol" href="/"><img src="/img/icon-192.png" alt="" width="42" height="42">Sleepy Duck</a></div></header>
+<header class="top"><div class="wrap"><a class="brand ol" href="/"><img src="/img/icon-192.png?v=2" alt="" width="42" height="42">Sleepy Duck</a></div></header>
 <main class="invite"><div class="icard">
 <img class="duckimg" src="/img/duck-sleepy.webp" alt="" width="760" height="494">
 <h1>Zzz… This page fell asleep.</h1><p>We couldn't find the page you were looking for.</p>
@@ -716,7 +744,7 @@ def build_misc():
 </body></html>
 ''')
     write('/site.webmanifest', json.dumps({"name": "Sleepy Duck", "short_name": "Sleepy Duck", "icons": [
-        {"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png"}],
+        {"src": "/img/icon-192.png?v=2", "sizes": "192x192", "type": "image/png"}, {"src": "/img/icon-512.png?v=2", "sizes": "512x512", "type": "image/png"}],
         "theme_color": "#78c1ef", "background_color": "#78c1ef", "display": "browser"}, indent=1))
     write('/robots.txt', f'User-agent: *\nDisallow: /davet/\nDisallow: /invite/\nDisallow: /d/\nSitemap: {SITE}/sitemap.xml\n')
     urls = ''

@@ -394,3 +394,16 @@ main>section:not(.hero)>.wrap{width:100%}
 @media (min-width:901px) and (max-width:1000px){.nav a{font-size:14.5px;padding-left:5px;padding-right:5px}}
 #dangers .mech:first-child .phone img{object-position:center top}
 .icard .store{flex:none;max-width:none}
+/* Rüya Albümü */
+.s-dream{background:linear-gradient(180deg,#efe6ff 0%,#ffe9f4 60%,#fff3e0 100%)}
+#dreams .phone{transform:rotate(-3deg)}
+.ytiers{margin-top:22px}
+.ytiers li.t0{background:#e3efff}.ytiers li.t1{background:#efe2ff}.ytiers li.t2{background:#fff3c4}
+.yrw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;margin:14px 0 0;padding:0}
+.yrw li{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#fff;border:2.5px solid var(--teal);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--teal)}
+.yrw li.t0{border-top:7px solid #6f9ff0}.yrw li.t1{border-top:7px solid #9a66dd}.yrw li.t2{border-top:7px solid #e0a400}
+.yrw strong{color:var(--teal);font-size:16px;line-height:1.2}
+.yrw small{color:var(--muted);font-size:14.5px;font-weight:600}
+.yrw .price{margin-top:6px;font-size:13.5px;font-weight:800;background:var(--sun);border:2px solid var(--teal);border-radius:999px;padding:1px 10px;color:var(--teal)}
+.ynote{margin:14px 0 0;color:var(--muted);font-weight:700;font-size:16px}
+@media (max-width:560px){.yrw{grid-template-columns:1fr}.yrw li{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 10px}.yrw .price{margin:0 0 0 auto}.ynote{font-size:15px}}
