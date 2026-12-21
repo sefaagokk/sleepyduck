@@ -32,4 +32,4 @@ jobs:
       - name: Yazı tiplerini indir
         run: python3 build/fetch_fonts.py
       - name: Firebase Hosting'e yayınla
-        run: npx --yes firebase-tools@latest deploy --only hosting --project sleppyduck-477a5 --non-interactive
+        run: npx --yes firebase-tools@15.38.1 deploy --only hosting --project sleppyduck-477a5 --non-interactive
